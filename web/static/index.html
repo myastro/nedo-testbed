@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeDO — Live Deformable Cloth (WebSocket bridge)</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "/vendor/three.module.js",
+    "three/addons/": "/vendor/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+  <div id="viewport"></div>
+
+  <div id="hud">
+    <div class="hud-row">
+      <span id="ws-state" class="badge badge-wait">WS: connecting…</span>
+      <span id="run-state" class="badge">paused</span>
+    </div>
+    <div class="hud-row small">
+      <span>frame <b id="hud-frame">0</b></span>
+      <span>t <b id="hud-time">0.000</b> s</span>
+      <span>iter <b id="hud-iter">–</b></span>
+      <span>solver <b id="hud-sps">–</b> steps/s</span>
+      <span>browser <b id="hud-fps">–</b> FPS (target 30)</span>
+    </div>
+    <div class="hud-row small dim" id="hud-info"></div>
+  </div>
+
+  <div id="panel">
+    <h1>NeDO cloth controls</h1>
+    <div class="group">
+      <button id="btn-play" class="primary">▶ Play / 재생</button>
+      <button id="btn-pause">⏸ Pause / 일시정지</button>
+      <button id="btn-reset">⟲ Reset / 리셋</button>
+    </div>
+
+    <div class="group">
+      <label for="iter-slider">Solver iterations / 반복 횟수: <b id="iter-value">15</b></label>
+      <input type="range" id="iter-slider" min="1" max="40" step="1" value="15">
+      <div class="dim small">speed ↔ stability trade-off (applies live)</div>
+    </div>
+
+    <div class="group">
+      <label class="toggle">
+        <input type="checkbox" id="wind-toggle">
+        Wind (external force) / 외력: 바람 ON
+      </label>
+      <label for="wind-slider">wind strength <b id="wind-value">6.0</b> m/s²</label>
+      <input type="range" id="wind-slider" min="0" max="20" step="0.5" value="6">
+      <button id="btn-gust">💨 Gust / 돌풍 (one-shot ×3)</button>
+    </div>
+
+    <div class="group">
+      <label for="drag-slider">Drag coefficient / 항력: <b id="drag-value">0.0</b> 1/s</label>
+      <input type="range" id="drag-slider" min="0" max="5" step="0.1" value="0">
+    </div>
+
+    <div class="group">
+      <label class="toggle"><input type="checkbox" id="wire-toggle"> wireframe</label>
+      <label class="toggle"><input type="checkbox" id="body-toggle" checked> show collider body</label>
+    </div>
+
+    <div class="dim small">
+      Solver: NeDO learned optimizer (CUDA) → WebSocket binary frames → Three.js.<br>
+      Force injection: harness velocity-impulse extension (no upstream force API).
+    </div>
+  </div>
+</div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

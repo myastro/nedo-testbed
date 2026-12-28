@@ -1,0 +1,104 @@
+verify_env inference check:
+Traceback (most recent call last):
+  File "/home/aero2k/Projects/nedo/scripts/verify_env.py", line 182, in main
+    report["checks"]["inference"] = check_inference(report, args.checkpoint, args.steps, args.quiet)
+                                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aero2k/Projects/nedo/scripts/verify_env.py", line 118, in check_inference
+    sim.step(compute_energy=(i == steps - 1))
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aero2k/Projects/nedo/harness/sim.py", line 187, in step
+    terms = self.solver.step(self.state, control, compute_energy=compute_energy)
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/aero2k/Projects/nedo/nedo/solver/solver.py", line 347, in step
+    return self._step_graph(
+           ~~~~~~~~~~~~~~~~^
+        state, control,
+        ^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        compute_energy=compute_energy,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/aero2k/Projects/nedo/nedo/solver/solver.py", line 452, in _step_graph
+    graph = IterationGraph(
+        self, state, control,
+        body_stiffness=body_stiffness,
+        cloth_stiffness=cloth_stiffness,
+    )
+  File "/home/aero2k/Projects/nedo/nedo/solver/graph.py", line 154, in __init__
+    self._capture_graph(state, control)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/aero2k/Projects/nedo/nedo/solver/graph.py", line 280, in _capture_graph
+    self._warmup(state, control)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/home/aero2k/Projects/nedo/nedo/solver/graph.py", line 319, in _warmup
+    self.iteration()
+    ~~~~~~~~~~~~~~^^
+  File "/home/aero2k/Projects/nedo/nedo/solver/graph.py", line 511, in iteration
+    _, history = self.network(
+                 ~~~~~~~~~~~~^
+        gradient=gradient[None],
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        write_update=False,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/aero2k/Projects/nedo/nedo/nn/fused.py", line 663, in __call__
+    fused_reduce[(self.parts,)](
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        gradient, pinned_u8, raw, self.stat, self.pool, n, self.parts_padded,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        self.stat_rows, num_warps=4,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/jit.py", line 374, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/jit.py", line 731, in run
+    device = driver.active.get_current_device()
+             ^^^^^^^^^^^^^
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 39, in active
+    self._active = self.default
+                   ^^^^^^^^^^^^
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 33, in default
+    self._default = _create_driver()
+                    ~~~~~~~~~~~~~~^^
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/driver.py", line 21, in _create_driver
+    return active_drivers[0]()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.py", line 342, in __init__
+    self.utils = CudaUtils()  # TODO: make static
+                 ~~~~~~~~~^^
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.py", line 101, in __init__
+    mod = compile_module_from_file(
+        src_path=os.path.join(dirname, "driver.c"),
+    ...<3 lines>...
+        libraries=libraries,
+    )
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 196, in compile_module_from_file
+    return _compile_so_from_file(src_path, name, library_dirs, include_dirs, libraries, ccflags, load_module=True)
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 165, in _compile_so_from_file
+    return _compile_so(src=src, src_path=src_path, name=name, library_dirs=library_dirs, include_dirs=include_dirs,
+                       libraries=libraries, ccflags=ccflags, language=language, load_module=load_module)
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 149, in _compile_so
+    so = _build(name, src_path, tmpdir, library_dirs or [], include_dirs or [], libraries or [], ccflags or [],
+                language=language)
+  File "/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/runtime/build.py", line 83, in _build
+    subprocess.check_call(cc_cmd, stdout=subprocess.DEVNULL)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 420, in check_call
+    raise CalledProcessError(retcode, cmd)
+subprocess.CalledProcessError: Command '['/usr/bin/gcc', '/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/backends/nvidia/driver.c', '-O3', '-shared', '-fPIC', '-Wno-psabi', '-o', '/tmp/tmpclr0m5lu/cuda_utils.cpython-314-x86_64-linux-gnu.so', '-l:libcuda.so.1', '-L/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/backends/nvidia/lib', '-L/usr/lib/x86_64-linux-gnu', '-I/home/aero2k/Projects/nedo/.venv/lib/python3.14/site-packages/triton/backends/nvidia/include', '-I/tmp/tmpclr0m5lu', '-I/usr/include/python3.14']' returned non-zero exit status 1.
+
+
+=== DIAGNOSIS 2026-12-29T06:35 verify_env inference FAIL (triton) ===
+Root cause: triton JIT-compiles backends/nvidia/driver.c with gcc against
+-I/usr/include/python3.14, but that directory lacks Python.h (python3.14 dev
+headers not installed system-wide; venv python is the system /usr/bin/python3.14).
+FusedOptimizer (nedo/nn/fused.py) uses triton kernels -> first solver step dies.
+Fix chosen (isolation-preserving): recreate project venv on uv-managed standalone
+CPython 3.14 (bundles Python.h, user-local ~/.local/share/uv/python, no system
+changes, no CUDA driver changes). Reuses cached cp314 wheels.

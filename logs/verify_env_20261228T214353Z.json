@@ -1,0 +1,52 @@
+{
+  "started_at": "2026-12-28T21:43:49.261721+00:00",
+  "checks": {
+    "gpu": true,
+    "checkpoint": true,
+    "inference": true
+  },
+  "torch_version": "2.14.1+cu126",
+  "cuda_available": true,
+  "python": "3.14.11",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "gpu_total_mb": 25296.0,
+  "gpu_free_mb": 1455.8,
+  "gpu_used_mb": 23840.2,
+  "cuda_runtime": "12.6",
+  "gpu_processes": [
+    "7490, /home/aero2k/local-llm/engines/amperite/bin/basalt, 21774 MiB",
+    "10616, .venv/bin/python, 526 MiB",
+    "12695, .venv/bin/python, 256 MiB"
+  ],
+  "checkpoint": "/home/aero2k/Projects/nedo/checkpoints/2026-12-05.pt",
+  "checkpoint_size_bytes": 462235,
+  "checkpoint_keys": [
+    "config",
+    "network"
+  ],
+  "checkpoint_network_config": {
+    "width": 96,
+    "depth": 1,
+    "initial_scale": 0.0001
+  },
+  "network_params": 113574,
+  "network_state_dict_keys": 24,
+  "scene_vertices": 441,
+  "scene_faces": 800,
+  "inference_steps": 10,
+  "step_time_ms": {
+    "first_warmup": 696.444,
+    "steady_mean": 8.442
+  },
+  "gpu_peak_memory_mb": 55.2,
+  "positions_finite": true,
+  "max_vertex_displacement_m": 0.006095,
+  "edge_metrics_last": {
+    "edge_p99": 1.0000122785568237,
+    "edge_max": 1.0000174045562744,
+    "bad_edge_fraction": 0.0
+  },
+  "inference_ok": true,
+  "verdict": "PASS",
+  "finished_at": "2026-12-28T21:43:53.403151+00:00"
+}

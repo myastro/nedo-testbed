@@ -1,0 +1,29 @@
+# Phase 5 scenario tests — 2026-12-28T21:54:47Z
+## Iteration sweep (100 steps each, cloth_sphere, RTX 3090 shared with basalt service)
+--- iterations=5 ---
+Module cloth_vt_gradient_698be27f 698be27 load on device 'cuda:0' took 0.68 ms  (cached)
+Module nedo.energy.kernels 9fe8798 load on device 'cuda:0' took 0.76 ms  (cached)
+[run_nedo] wrote /home/aero2k/Projects/nedo/outputs/iter_sweep/it5/rollout.npz, metrics.jsonl, result.json
+[run_nedo] DONE steps=100 total=0.648s steady=1.23ms/step (154.22 steps/s) peak_gpu=116.4MB
+--- iterations=15 ---
+Module cloth_vt_gradient_698be27f 698be27 load on device 'cuda:0' took 0.68 ms  (cached)
+Module nedo.energy.kernels 9fe8798 load on device 'cuda:0' took 0.75 ms  (cached)
+[run_nedo] wrote /home/aero2k/Projects/nedo/outputs/iter_sweep/it15/rollout.npz, metrics.jsonl, result.json
+[run_nedo] DONE steps=100 total=0.739s steady=2.145ms/step (135.31 steps/s) peak_gpu=116.4MB
+--- iterations=30 ---
+Module cloth_vt_gradient_698be27f 698be27 load on device 'cuda:0' took 0.67 ms  (cached)
+Module nedo.energy.kernels 9fe8798 load on device 'cuda:0' took 0.75 ms  (cached)
+[run_nedo] wrote /home/aero2k/Projects/nedo/outputs/iter_sweep/it30/rollout.npz, metrics.jsonl, result.json
+[run_nedo] DONE steps=100 total=0.893s steady=3.661ms/step (112.01 steps/s) peak_gpu=116.4MB
+
+## External force scenario (ax=+5 m/s^2, drag=0.5 1/s, 100 steps)
+Module cloth_vt_gradient_698be27f 698be27 load on device 'cuda:0' took 0.68 ms  (cached)
+Module nedo.energy.kernels 9fe8798 load on device 'cuda:0' took 0.75 ms  (cached)
+[run_nedo] wrote /home/aero2k/Projects/nedo/outputs/force_test/rollout.npz, metrics.jsonl, result.json
+[run_nedo] DONE steps=100 total=0.756s steady=2.312ms/step (132.33 steps/s) peak_gpu=116.4MB
+
+## Gust scenario (periodic gusts, strength 8, freq 2 Hz, 100 steps)
+Module cloth_vt_gradient_698be27f 698be27 load on device 'cuda:0' took 0.68 ms  (cached)
+Module nedo.energy.kernels 9fe8798 load on device 'cuda:0' took 0.76 ms  (cached)
+[run_nedo] wrote /home/aero2k/Projects/nedo/outputs/gust_test/rollout.npz, metrics.jsonl, result.json
+[run_nedo] DONE steps=100 total=0.751s steady=2.265ms/step (133.13 steps/s) peak_gpu=116.4MB

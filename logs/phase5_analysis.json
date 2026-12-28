@@ -1,0 +1,135 @@
+{
+ "runs": [
+  {
+   "run": "baseline (it=15, no force)",
+   "iterations": 15,
+   "steady_ms_per_step": 2.238,
+   "steps_per_second": 30.85,
+   "edge_p99_final": 1.1374,
+   "bad_edge_fraction": 0.0,
+   "cloth_contact_energy_final": 0.001236,
+   "mean_pos_start": [
+    0.0,
+    0.5038999915122986,
+    -0.0
+   ],
+   "mean_pos_end": [
+    -0.000699999975040555,
+    0.1485999971628189,
+    0.00019999999494757503
+   ],
+   "mean_dx_end": -0.00067,
+   "mean_dy_end": -0.35531
+  },
+  {
+   "run": "it=5",
+   "iterations": 5,
+   "steady_ms_per_step": 1.23,
+   "steps_per_second": 154.22,
+   "edge_p99_final": 1.1412,
+   "bad_edge_fraction": 0.0,
+   "cloth_contact_energy_final": 0.001394,
+   "mean_pos_start": [
+    0.0,
+    0.5038999915122986,
+    -0.0
+   ],
+   "mean_pos_end": [
+    0.0007999999797903001,
+    0.1492999941110611,
+    -0.0006000000284984708
+   ],
+   "mean_dx_end": 0.00083,
+   "mean_dy_end": -0.35459
+  },
+  {
+   "run": "it=15",
+   "iterations": 15,
+   "steady_ms_per_step": 2.145,
+   "steps_per_second": 135.31,
+   "edge_p99_final": 1.1395,
+   "bad_edge_fraction": 0.0,
+   "cloth_contact_energy_final": 0.001208,
+   "mean_pos_start": [
+    0.0,
+    0.5038999915122986,
+    -0.0
+   ],
+   "mean_pos_end": [
+    9.999999747378752e-05,
+    0.1485999971628189,
+    -0.00019999999494757503
+   ],
+   "mean_dx_end": 7e-05,
+   "mean_dy_end": -0.35531
+  },
+  {
+   "run": "it=30",
+   "iterations": 30,
+   "steady_ms_per_step": 3.661,
+   "steps_per_second": 112.01,
+   "edge_p99_final": 1.1393,
+   "bad_edge_fraction": 0.0,
+   "cloth_contact_energy_final": 0.001211,
+   "mean_pos_start": [
+    -0.0,
+    0.5038999915122986,
+    0.0
+   ],
+   "mean_pos_end": [
+    0.0,
+    0.14920000731945038,
+    -0.00019999999494757503
+   ],
+   "mean_dx_end": 4e-05,
+   "mean_dy_end": -0.35466
+  },
+  {
+   "run": "force ax=+5, drag=0.5",
+   "iterations": 15,
+   "steady_ms_per_step": 2.312,
+   "steps_per_second": 132.33,
+   "edge_p99_final": 1.1416,
+   "bad_edge_fraction": 0.0,
+   "cloth_contact_energy_final": 0.001269,
+   "mean_pos_start": [
+    9.999999747378752e-05,
+    0.5038999915122986,
+    0.0
+   ],
+   "mean_pos_end": [
+    0.0026000000070780516,
+    0.14890000224113464,
+    -0.0003000000142492354
+   ],
+   "mean_dx_end": 0.00256,
+   "mean_dy_end": -0.35496,
+   "mean_abs_diff_vs_baseline_m": 0.00173,
+   "max_abs_diff_vs_baseline_m": 0.06699
+  },
+  {
+   "run": "gust s=8 f=2Hz",
+   "iterations": 15,
+   "steady_ms_per_step": 2.265,
+   "steps_per_second": 133.13,
+   "edge_p99_final": 1.1398,
+   "bad_edge_fraction": 0.0,
+   "cloth_contact_energy_final": 0.001065,
+   "mean_pos_start": [
+    0.0,
+    0.5038999915122986,
+    -0.0
+   ],
+   "mean_pos_end": [
+    0.00019999999494757503,
+    0.14869999885559082,
+    -9.999999747378752e-05
+   ],
+   "mean_dx_end": 0.00018,
+   "mean_dy_end": -0.3552,
+   "mean_abs_diff_vs_baseline_m": 0.00093,
+   "max_abs_diff_vs_baseline_m": 0.05158
+  }
+ ],
+ "note": "same-config repeat (default_run vs iter_sweep/it15) max|diff| = 5.95e-02 m (GPU non-determinism)"
+}

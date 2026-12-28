@@ -1,0 +1,72 @@
+# NeDO harness default configuration (FR-2.2) — single externalized control file.
+# Consumed by run_nedo.py and web/server.py. Simulation parameters live here, not in code.
+#
+# Checkpoint injection (FR-2.3) priority:
+#   CLI --checkpoint  >  env NEDO_CHECKPOINT  >  this file's `checkpoint:` key.
+
+checkpoint: checkpoints/2026-12-05.pt   # real pre-trained weights shipped in the repo
+device: cuda
+
+# --- scene (procedural cloth_sphere: no external asset download required) ---
+scene:
+  type: cloth_sphere
+  side: 0.9                # cloth sheet extent [m]
+  resolution: 41           # mesh resolution (FR-2.2): n x n grid per layer
+  layers: 2                # multi-layer garment count (FR-2.2)
+  layer_gap: 0.008         # vertical gap between layers [m]
+  layer_rotation_step_degrees: 15.0
+  height: 0.1              # drop height above collider [m]
+  sphere_radius: 0.2
+  sphere_subdivisions: 4
+  ground_side: 3.0
+  ground_thickness: 0.1
+  settle_seconds: 1.0
+  rotation_seconds: 2.0
+  hold_seconds: 1.0
+
+# --- material (surface cloth; see nedo/config.py Material) ---
+material:
+  density: 0.4
+  tri_ke: 20.0
+  tri_ka: 40.0
+  edge_ke: 0.003
+  friction: 0.6
+
+# --- physics (FR-2.2: dt externalized) ---
+physics:
+  dt: 0.0033333333333333335   # 1/300 s
+  gravity: 9.81
+  # Multi-layer inter-penetration prevention (FR-2.2):
+  # cloth self-contact radius/stiffness + solver filter_rings control how aggressively
+  # layer-vs-layer and self-intersection contacts are detected/resisted.
+  cloth_contact_radius: 0.002
+  cloth_contact_stiffness: 1000.0
+  friction_eps: 0.01
+  body_contact_radius: 0.002
+  body_contact_stiffness: 1000.0
+
+# --- solver (FR-2.2: iteration count externalized) ---
+solver:
+  collision_backend: counting
+  iterations: 15           # learned-optimizer iterations per step (speed vs stability knob)
+  cuda_graph: true
+  dat: true
+  query_radius: 0.02
+  filter_rings: 2          # 1-ring/2-ring exclusion for contact filtering
+  edge_eps: 0.00001
+  reuse_contacts: true
+  initialization: adaptive
+  scale_scope: global
+
+# --- run control ---
+steps: 100                 # CLI simulation length (Phase 3 DoD: 100 steps)
+save_stride: 1             # record every step
+check_stride: 10           # measure energy terms every N steps
+output: outputs/default_run
+
+# --- optional constant external acceleration applied as velocity impulse (harness
+# extension; upstream has no external-force API — see docs/repo_map.md). m/s^2. ---
+force:
+  ax: 0.0
+  ay: 0.0
+  az: 0.0

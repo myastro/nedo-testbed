@@ -1,0 +1,28 @@
+{
+  "01_initial_rest": {
+    "size": [
+      1280,
+      657
+    ],
+    "viewport_pixels": 643860,
+    "non_background_fraction": 0.0081
+  },
+  "02_playing_deforming": {
+    "size": [
+      1280,
+      657
+    ],
+    "viewport_pixels": 643860,
+    "non_background_fraction": 0.0084
+  },
+  "06_wind_gust": {
+    "size": [
+      1280,
+      657
+    ],
+    "viewport_pixels": 643860,
+    "non_background_fraction": 0.0083
+  },
+  "diff_01_vs_02 (mesh moved while playing)": 0.0023,
+  "diff_02_vs_06 (different deformation states)": 0.0011
+}

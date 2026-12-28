@@ -1,0 +1,118 @@
+{
+  "url": "http://127.0.0.1:8790/",
+  "started_at": "2026-12-29T06:53:24+0900",
+  "checks": [
+    {
+      "name": "page loaded + WebSocket connected",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "WebGL context available",
+      "ok": true,
+      "detail": "webgl=True"
+    },
+    {
+      "name": "hello geometry received",
+      "ok": true,
+      "detail": "{\"gpu\": \"NVIDIA GeForce RTX 3090\", \"iterations\": 15, \"n_body\": 2948, \"n_verts\": 3362, \"params\": 113574}"
+    },
+    {
+      "name": "play: solver frames streaming",
+      "ok": true,
+      "detail": "frame=120"
+    },
+    {
+      "name": "mesh deforms (positions change over time)",
+      "ok": true,
+      "detail": "max sample \u0394=0.53279 m"
+    },
+    {
+      "name": "gravity-driven fall observable",
+      "ok": true,
+      "detail": "mean y dropped 0.29399 m from rest"
+    },
+    {
+      "name": "browser FPS >= 30 target",
+      "ok": true,
+      "detail": "median 52.6 FPS (samples [55.1, 52.1, 52.1, 53.1, 51.3, 53.2])"
+    },
+    {
+      "name": "pause: frame stream stops",
+      "ok": true,
+      "detail": "frame 3861 \u2192 3861"
+    },
+    {
+      "name": "reset: back to rest pose",
+      "ok": true,
+      "detail": "mean drift vs rest=0.00e+00 m"
+    },
+    {
+      "name": "iterations slider \u2192 live solver change",
+      "ok": true,
+      "detail": "slider=5 hud=5"
+    },
+    {
+      "name": "wind ON reflected server-side (status.force.ax)",
+      "ok": true,
+      "detail": "slider=20 server ax=20"
+    },
+    {
+      "name": "wind: +X peak drift vs wind-OFF control",
+      "ok": true,
+      "detail": "\u0394peak mean_x(wind-on vs off) = 0.01463 m within 3s @ 20 m/s\u00b2"
+    },
+    {
+      "name": "gust: additional +X kick",
+      "ok": true,
+      "detail": "\u0394mean_x(gust 1s after) = 0.00259 m"
+    }
+  ],
+  "measurements": {
+    "webgl": true,
+    "hello": {
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "iterations": 15,
+      "n_body": 2948,
+      "n_verts": 3362,
+      "params": 113574
+    },
+    "rest_mean_position": [
+      0,
+      0.5040000081062317,
+      0
+    ],
+    "mean_after_2s": [
+      0.0019041015983054315,
+      0.21000579454210863,
+      -0.000282603601368553
+    ],
+    "mean_after_4s": [
+      0.0013532461090020864,
+      0.1652924783356033,
+      0.0010042951308239807
+    ],
+    "fall_m": 0.29399421356412303,
+    "sample_delta_m": 0.5327928513288498,
+    "browser_fps_samples": [
+      55.08395384751576,
+      52.133284150989795,
+      52.13302774854179,
+      53.116931021763186,
+      51.2924735553426,
+      53.22778103058661
+    ],
+    "browser_fps_median": 52.62510758637649,
+    "hud_fps_text": "53.2",
+    "reset_drift_m": 0,
+    "iterations_set": "5",
+    "wind_strength": "20",
+    "peak_x_wind_off": 0.0013750637803417642,
+    "peak_x_wind_on": 0.01600309459486958,
+    "dx_wind_m": 0.014628030814527815,
+    "dx_gust_m": 0.0025881176199812187,
+    "final_frame": 1860
+  },
+  "finished_at": "2026-12-29T06:54:18+0900",
+  "verdict": "PASS"
+}
